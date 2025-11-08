@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeCash Simulado</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-coins"></i> FreeCash Simulado
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#dashboard"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#offers"><i class="fas fa-tasks"></i> Ofertas</a></li>
+                    <li><a href="#leaderboard"><i class="fas fa-chart-bar"></i> Ranking</a></li>
+                    <li><a href="#invite"><i class="fas fa-user-friends"></i> Invitar</a></li>
+                    <li class="auth-buttons">
+                        <button id="loginBtn">Iniciar Sesión</button>
+                        <button id="registerBtn">Registrarse</button>
+                    </li>
+                    <li class="user-info" style="display: none;">
+                        <span id="usernameDisplay"></span> (<span id="balanceDisplay">0</span> Puntos)
+                        <button id="logoutBtn">Cerrar Sesión</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="auth-section" class="card">
+            <h2>Bienvenido</h2>
+            <p>Por favor, inicia sesión o regístrate para continuar.</p>
+            <form id="authForm" style="display: none;">
+                <input type="text" id="authUsername" placeholder="Usuario" required>
+                <input type="password" id="authPassword" placeholder="Contraseña" required>
+                <button type="submit" id="submitAuth"></button>
+            </form>
+        </section>
+
+        <section id="dashboard" class="card" style="display: none;">
+            <h2><i class="fas fa-home"></i> Panel de Control</h2>
+            <p>Bienvenido de nuevo, <span id="dashboardUsername"></span>!</p>
+            <div class="balance-widget">
+                <h3>Tu Saldo Actual</h3>
+                <p><span id="currentBalance">0</span> Puntos</p>
+            </div>
+        </section>
+
+        <section id="offers" class="card" style="display: none;">
+            <h2><i class="fas fa-tasks"></i> Ofertas Disponibles</h2>
+            <div class="offer-list">
+                <div class="offer-item">
+                    <h3>Encuesta Rápida</h3>
+                    <p>Completa una encuesta de 5 minutos.</p>
+                    <span class="points">+100 Puntos</span>
+                    <button class="complete-btn" data-points="100">Completar</button>
+                </div>
+                <div class="offer-item">
+                    <h3>Ver Video Corto</h3>
+                    <p>Mira un video publicitario de 30 segundos.</p>
+                    <span class="points">+50 Puntos</span>
+                    <button class="complete-btn" data-points="50">Completar</button>
+                </div>
+                <div class="offer-item">
+                    <h3>Descargar Aplicación X</h3>
+                    <p>Instala y abre la aplicación X en tu móvil.</p>
+                    <span class="points">+250 Puntos</span>
+                    <button class="complete-btn" data-points="250">Completar</button>
+                </div>
+                <div class="offer-item">
+                    <h3>Prueba de Juego</h3>
+                    <p>Alcanza el nivel 5 en el juego "Aventura Épica".</p>
+                    <span class="points">+500 Puntos</span>
+                    <button class="complete-btn" data-points="500">Completar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="leaderboard" class="card" style="display: none;">
+            <h2><i class="fas fa-chart-bar"></i> Ranking de Usuarios</h2>
+            <div class="leaderboard-list">
+                <!-- Los items del ranking se generarán con JS -->
+            </div>
+        </section>
+
+        <section id="invite" class="card" style="display: none;">
+            <h2><i class="fas fa-user-friends"></i> Invita a tus Amigos</h2>
+            <p>Comparte tu código de invitación y gana puntos cuando tus amigos se unan.</p>
+            <div class="invite-box">
+                <p>Tu código de invitación:</p>
+                <span id="inviteCodeDisplay" class="code">FC-SIM-XYZ789</span>
+                <button id="copyInviteCodeBtn"><i class="fas fa-copy"></i> Copiar Código</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 FreeCash Simulado. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
